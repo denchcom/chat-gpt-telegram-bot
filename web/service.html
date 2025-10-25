@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Сервисный центр — Ремонт ноутбуков</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+    />
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const { useState } = React;
+
+      function ServicePage() {
+        const featureItems = [
+          {
+            title: "Минимум простоя техники",
+            text:
+              "Типовые работы (батарея, клавиатура, охлаждение) делаем за 1–2 часа. Часто в тот же день.",
+            img:
+              "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1.1-Benefits-for-business-manage-more-616x498?fit=constrain&fmt=png-alpha&hei=808&op_usm=1.5%2C0.65%2C15%2C0&qlt=100&resMode=sharp2&wid=1000",
+          },
+          {
+            title: "Без потери ваших данных",
+            text:
+              "Мы не трогаем личные файлы и не переустанавливаем систему без согласования. По запросу делаем резервную копию.",
+            img:
+              "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1.2-Benefits_for-business_productivity_616x498?fit=constrain&hei=1056&op_usm=1.5%2C0.65%2C15%2C0&qlt=100&resMode=sharp2&wid=1312",
+          },
+          {
+            title: "Гарантия до 6 месяцев",
+            text:
+              "Гарантия прописана в акте. Если проблема вернулась — принимаем ноутбук без очереди.",
+            img:
+              "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1.3-Benefits-for-business-secure-616x498?fit=constrain&hei=808&op_usm=1.5%2C0.65%2C15%2C0&qlt=100&resMode=sharp2&wid=999",
+          },
+          {
+            title: "Можем сами забрать и вернуть устройство",
+            text:
+              "Курьер бесплатно доставит ноутбук в сервис и обратно. На время ремонта выдаём подменный ноутбук.",
+            img:
+              "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1.1-Benefits-for-business-manage-more-616x498?fit=constrain&fmt=png-alpha&hei=808&op_usm=1.5%2C0.65%2C15%2C0&qlt=100&resMode=sharp2&wid=1000",
+          },
+        ];
+
+        const [featureActive, setFeatureActive] = useState(0);
+        const featureCurrent = featureItems[featureActive];
+
+        const clients = [
+          {
+            logo:
+              "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Logo_%D0%9C%D0%A2%D0%A1_%282023%29.svg/240px-Logo_%D0%9C%D0%A2%D0%A1_%282023%29.svg.png",
+            logoAlt: "МТС",
+            badgeShort: "МТС",
+            title: "Поддержка рабочих ноутбуков",
+            quote:
+              "Мы не держим запасные ноутбуки в шкафу. Ребята забирают сломанный, выдают подменный и через несколько часов возвращают рабочее устройство с актом. Сотрудник вообще не выпадает из процесса",
+            role: "IT‑директор крупной телеком-компании",
+            chips: [
+              "Диагностика и ремонт",
+              "Подменная техника",
+              "Акт для ИБ/бухгалтерии",
+            ],
+            img:
+              "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1.1-Benefits-for-business-manage-more-616x498?fit=constrain&fmt=png-alpha&hei=808&op_usm=1.5%2C0.65%2C15%2C0&qlt=100&resMode=sharp2&wid=1000",
+          },
+          {
+            logo:
+              "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Tinkoff_Bank_logo.svg/640px-Tinkoff_Bank_logo.svg.png",
+            logoAlt: "Тинькофф",
+            badgeShort: "Т-Банк",
+            title: "Срочный ремонт без простоя сотрудников",
+            quote:
+              "Если у менеджера отвалился ноутбук — мы не ждём конец дня. Им выдают подмену, а повреждённый уезжает к вам. Вечером он возвращается рабочим, с актом и подписью инженера.",
+            role: "Руководитель IT‑сервиса финтех-компании",
+            chips: [
+              "Подмена сразу",
+              "Закрывающие документы",
+              "Контроль данных",
+            ],
+            img:
+              "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1.2-Benefits-for-business_productivity_616x498?fit=constrain&hei=1056&op_usm=1.5%2C0.65%2C15%2C0&qlt=100&resMode=sharp2&wid=1312",
+          },
+          {
+            logo:
+              "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Gazprom_logo.svg/960px-Gazprom_logo.svg.png",
+            logoAlt: "Газпром",
+            badgeShort: "Газпром",
+            title: "Критичная техника на объектах",
+            quote:
+              "Важно, что вы берёте оборудование на диагностику официально и возвращаете с актом и отметкой выполненных работ. Это закрывает и безопасность, и бухгалтерию.",
+            role: "Начальник эксплуатации инфраструктуры",
+            chips: [
+              "Акты и трассировка работ",
+              "Ремонт сетевого/серверного",
+              "Выезд на площадку",
+            ],
+            img:
+              "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1.3-Benefits-for-business-secure-616x498?fit=constrain&hei=808&op_usm=1.5%2C0.65%2C15%2C0&qlt=100&resMode=sharp2&wid=999",
+          },
+          {
+            logo:
+              "https://upload.wikimedia.org/wikipedia/ru/thumb/8/80/%D0%A0%D0%BE%D1%81%D0%B0%D1%82%D0%BE%D0%BC.svg/512px-%D0%A0%D0%BE%D1%81%D0%B0%D1%82%D0%BE%D0%BC.svg.png",
+            logoAlt: "Росатом",
+            badgeShort: "Росатом",
+            title: "Работа с чувствительным оборудованием",
+            quote:
+              "Нужна прослеживаемость: какое устройство куда поехало, кто трогал данные, кто подписал акт. У вас это всё фиксируется документально.",
+            role: "Руководитель направления ИБ",
+            chips: [
+              "Прозрачность по цепочке",
+              "Контроль доступа к данным",
+              "Отдельная зона ремонта",
+            ],
+            img:
+              "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1.1-Benefits-for-business-manage-more-616x498?fit=constrain&fmt=png-alpha&hei=808&op_usm=1.5%2C0.65%2C15%2C0&qlt=100&resMode=sharp2&wid=1000",
+          },
+          {
+            logo:
+              "https://upload.wikimedia.org/wikipedia/commons/b/bf/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B8_%D0%9F%D0%90%D0%9E_%C2%AB%D0%A0%D0%BE%D1%81%D1%81%D0%B5%D1%82%D0%B8%C2%BB.png",
+            logoAlt: "Россети",
+            badgeShort: "Россети",
+            title: "Поддержка выездных инженеров",
+            quote:
+              "Нам важно не просто починить, а чтобы в любой момент был рабочий ноутбук у дежурной смены. С подменой это решается моментально.",
+            role: "Главный инженер эксплуатации",
+            chips: ["Подменные ноутбуки", "Доставка туда-обратно", "Ремонт по SLA"],
+            img:
+              "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1.2-Benefits-for-business_productivity_616x498?fit=constrain&hei=1056&op_usm=1.5%2C0.65%2C15%2C0&qlt=100&resMode=sharp2&wid=1312",
+          },
+          {
+            logo:
+              "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/MegaFon_logo.svg/512px-MegaFon_logo.svg.png",
+            logoAlt: "МегаФон",
+            badgeShort: "МегаФон",
+            title: "Ремонт в день обращения",
+            quote:
+              "Критически важно поднять рабочее место сразу. Вы либо чинили в тот же день, либо давали временную замену, и человек продолжал работать.",
+            role: "Руководитель технической поддержки",
+            chips: [
+              "Экспресс-ремонт",
+              "Горячая замена",
+              "Документы для бухгалтерии",
+            ],
+            img:
+              "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1.3-Benefits-for-business-secure-616x498?fit=constrain&hei=808&op_usm=1.5%2C0.65%2C15%2C0&qlt=100&resMode=sharp2&wid=999",
+          },
+        ];
+
+        const [clientActive, setClientActive] = useState(0);
+        const client = clients[clientActive];
+
+        return (
+          <main className="w-full max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 gap-8 text-gray-900">
+            <section className="border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+              <div className="w-full overflow-hidden h-64 sm:h-72 lg:h-[360px] bg-gray-200">
+                <img
+                  src="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1.3-Benefits-for-business-secure-616x498?fit=constrain&hei=808&op_usm=1.5%2C0.65%2C15%2C0&qlt=100&resMode=sharp2&wid=999"
+                  alt="Ремонт ноутбука на рабочем месте инженера"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </section>
+
+            <section className="flex flex-col gap-6">
+              <div className="flex flex-wrap gap-2">
+                <span className="px-3 py-1 text-xs font-medium bg-gray-100 text-gray-800 rounded-full border border-gray-200">
+                  Ремонт ноутбуков
+                </span>
+                <span className="px-3 py-1 text-xs font-medium bg-gray-100 text-gray-800 rounded-full border border-gray-200">
+                  Бесплатная диагностика
+                </span>
+                <span className="px-3 py-1 text-xs font-medium bg-gray-100 text-gray-800 rounded-full border border-gray-200">
+                  Подменный ноутбук на время ремонта
+                </span>
+                <span className="px-3 py-1 text-xs font-medium bg-gray-100 text-gray-800 rounded-full border border-gray-200">
+                  Гарантия до 6 месяцев
+                </span>
+              </div>
+
+              <header className="flex flex-col gap-2">
+                <h1 className="text-2xl font-semibold text-gray-900 leading-tight">
+                  Ремонт ноутбуков
+                </h1>
+                <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600">
+                  <div className="flex items-center gap-1">
+                    <span className="text-orange-500 font-semibold">★ 4.9</span>
+                    <span>(127 отзывов)</span>
+                  </div>
+                  <div className="flex items-center gap-1 text-gray-500 text-xs lg:text-sm">
+                    <span className="inline-flex items-center gap-1 text-green-700 bg-green-100 border border-green-200 px-2 py-0.5 rounded-full font-medium">
+                      <span className="w-2 h-2 bg-green-500 rounded-full" />
+                      Гарантия до 6 мес · Склад запчастей
+                    </span>
+                  </div>
+                </div>
+              </header>
+
+              <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="rounded-xl border border-gray-200 bg-white shadow-sm p-4 flex flex-col gap-1">
+                  <div className="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">
+                    Стоимость
+                  </div>
+                  <div className="text-xl font-semibold text-gray-900">от 1 500 ₽</div>
+                  <div className="text-xs text-gray-500 leading-snug">
+                    Диагностика бесплатно
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-gray-200 bg-white shadow-sm p-4 flex flex-col gap-1">
+                  <div className="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">
+                    Сроки
+                  </div>
+                  <div className="text-xl font-semibold text-gray-900">от 1 часа</div>
+                  <div className="text-xs text-gray-500 leading-snug">
+                    Часто в день обращения
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-gray-200 bg-white shadow-sm p-4 flex flex-col gap-1">
+                  <div className="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">
+                    Гарантия
+                  </div>
+                  <div className="text-xl font-semibold text-gray-900">до 6 месяцев</div>
+                  <div className="text-xs text-gray-500 leading-snug">
+                    Фиксируем в акте при выдаче
+                  </div>
+                </div>
+              </section>
+
+              <section className="flex flex-col gap-3">
+                <button className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold text-base rounded-xl px-4 py-3 shadow-md">
+                  Заказать диагностику
+                </button>
+
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <button className="flex-1 border border-gray-800 text-gray-900 font-medium text-sm rounded-xl px-4 py-3 flex items-center justify-center gap-2">
+                    <span role="img" aria-label="phone">📞</span>
+                    Позвонить
+                  </button>
+                  <button className="flex-1 border border-gray-300 text-gray-800 font-medium text-sm rounded-xl px-4 py-3 flex items-center justify-center gap-2">
+                    <span role="img" aria-label="chat">💬</span>
+                    Написать
+                  </button>
+                </div>
+              </section>
+
+              <section className="rounded-xl border border-gray-200 bg-white shadow-sm p-4 flex flex-col gap-3">
+                <div className="text-sm font-semibold text-gray-900 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-orange-500" />
+                  Ближайшее свободное время
+                </div>
+
+                <div className="flex flex-col gap-2 text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-col">
+                      <span className="font-medium text-gray-900">Сегодня</span>
+                      <span className="text-gray-500">14:00 – 16:00</span>
+                    </div>
+                    <span className="text-green-700 bg-green-100 border border-green-200 text-xs font-medium px-2 py-1 rounded-lg">
+                      Доступно
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-col">
+                      <span className="font-medium text-gray-900">Завтра</span>
+                      <span className="text-gray-500">10:00 – 12:00</span>
+                    </div>
+                    <span className="text-green-700 bg-green-100 border border-green-200 text-xs font-medium px-2 py-1 rounded-lg">
+                      Доступно
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 opacity-50">
+                    <div className="flex flex-col">
+                      <span className="font-medium text-gray-900">Позже</span>
+                      <span className="text-gray-500">15:00 – 17:00</span>
+                    </div>
+                    <span className="text-gray-500 bg-gray-100 border border-gray-200 text-xs font-medium px-2 py-1 rounded-lg">
+                      Занято
+                    </span>
+                  </div>
+                </div>
+              </section>
+            </section>
+
+            <section className="lg:col-span-2 rounded-2xl bg-orange-50 border border-orange-100 p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="flex flex-col gap-6">
+                <div className="text-xs font-medium text-slate-600 tracking-wide uppercase">
+                  Почему это удобно
+                </div>
+
+                <h2 className="text-3xl font-semibold text-slate-900 leading-tight">
+                  Всё чинится без простоя и потери данных
+                </h2>
+
+                <div className="flex flex-col divide-y divide-slate-300">
+                  {featureItems.map((item, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setFeatureActive(idx)}
+                      className="text-left w-full py-4 first:pt-0"
+                    >
+                      <div
+                        className={`flex flex-col ${
+                          featureActive === idx
+                            ? "border-l-4 border-orange-500 pl-4"
+                            : "pl-0"
+                        }`}
+                      >
+                        <div className="text-base font-medium text-slate-900">
+                          {item.title}
+                        </div>
+                        {featureActive === idx && (
+                          <p className="text-sm text-slate-600 leading-relaxed mt-2">
+                            {item.text}
+                          </p>
+                        )}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-4">
+                <button className="self-start border border-orange-500 text-orange-600 text-sm font-medium rounded-lg px-4 py-2 bg-white hover:bg-orange-50">
+                  Дополнительная информация об услуге
+                </button>
+
+                <div className="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+                  <div className="aspect-video w-full bg-slate-200 overflow-hidden">
+                    <img
+                      src={featureCurrent.img}
+                      alt="Рабочее место / процесс сервиса"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section className="w-full lg:col-span-2 mt-16 flex flex-col gap-8">
+              <h2 className="text-3xl font-semibold text-gray-900 leading-tight max-w-4xl">
+                Как компании не теряют рабочее время с нами
+              </h2>
+
+              <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+                <div className="p-6 lg:p-8 flex flex-col gap-6 border-b border-gray-200 lg:border-b-0">
+                  <div className="flex items-start gap-3">
+                    <div className="flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 shadow-sm">
+                      <div className="h-6 w-6 flex items-center justify-center rounded-sm bg-orange-500 text-white text-[10px] font-semibold leading-none">
+                        {client.badgeShort}
+                      </div>
+                      <div className="text-sm font-semibold text-gray-900 leading-tight">
+                        {client.title}
+                      </div>
+                    </div>
+                  </div>
+
+                  <blockquote className="text-lg text-gray-900 font-medium leading-relaxed">
+                    «{client.quote}»
+                  </blockquote>
+
+                  <div className="text-sm text-gray-600 leading-snug">{client.role}</div>
+
+                  <div className="flex flex-col gap-2 text-sm text-gray-700">
+                    <div className="uppercase text-[11px] font-semibold text-gray-500 tracking-wide">
+                      Что делаем
+                    </div>
+                    <div className="flex flex-wrap gap-2 text-gray-800">
+                      {client.chips.map((chip, i) => (
+                        <span
+                          key={i}
+                          className="inline-flex items-center gap-1 bg-gray-100 text-gray-800 border border-gray-200 rounded-md px-2 py-1 text-xs font-medium"
+                        >
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <button className="inline-flex items-center justify-center bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm rounded-xl px-4 py-3 shadow-md w-fit">
+                    Узнать кейс
+                  </button>
+                </div>
+
+                <div className="relative bg-gray-100 lg:border-l border-gray-200">
+                  <div className="w-full h-full aspect-video lg:aspect-auto overflow-hidden">
+                    <img
+                      src={client.img}
+                      alt={client.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+                <div className="flex flex-col sm:flex-row flex-wrap divide-y sm:divide-y-0 sm:divide-x divide-gray-200 text-center">
+                  {clients.map((c, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setClientActive(idx)}
+                      className="relative flex-1 min-w-[200px] flex items-center justify-center p-6 bg-white focus:outline-none"
+                    >
+                      <div className="h-14 flex items-center justify-center">
+                        <img
+                          src={c.logo}
+                          alt={c.logoAlt}
+                          className={`max-h-10 max-w-[140px] object-contain grayscale opacity-80 ${
+                            clientActive === idx ? "" : ""
+                          }`}
+                        />
+                      </div>
+                      {clientActive === idx && (
+                        <div className="absolute bottom-0 left-0 w-full h-1 bg-orange-500" />
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </main>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<ServicePage />);
+    </script>
+  </body>
+</html>
